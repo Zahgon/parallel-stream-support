@@ -2,3 +2,8 @@
 .classpath
 .settings/org.eclipse.core.resources.prefs
 /target
+
+.aider*
+logs/
+.commit0_scripts/
+.github/workflows/

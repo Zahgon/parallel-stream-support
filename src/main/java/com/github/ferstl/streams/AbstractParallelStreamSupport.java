@@ -43,86 +43,66 @@ import static java.util.concurrent.ForkJoinTask.adapt;
  */
 abstract class AbstractParallelStreamSupport<T, S extends BaseStream<T, S>> implements BaseStream<T, S> {
 
-  S delegate;
-  final ForkJoinPool workerPool;
+    S delegate;
 
-  AbstractParallelStreamSupport(S delegate, ForkJoinPool workerPool) {
-    requireNonNull(delegate, "Stream must not be null");
-    requireNonNull(workerPool, "Worker pool must not be null");
+    final ForkJoinPool workerPool;
 
-    this.delegate = delegate;
-    this.workerPool = workerPool;
-  }
-
-  @Override
-  public boolean isParallel() {
-    return this.delegate.isParallel();
-  }
-
-  @Override
-  public Iterator<T> iterator() {
-    return this.delegate.iterator();
-  }
-
-  @Override
-  public Spliterator<T> spliterator() {
-    return this.delegate.spliterator();
-  }
-
-  @Override
-  @SuppressWarnings("unchecked")
-  public S sequential() {
-    this.delegate = this.delegate.sequential();
-    return (S) this;
-  }
-
-  @Override
-  @SuppressWarnings("unchecked")
-  public S parallel() {
-    this.delegate = this.delegate.parallel();
-    return (S) this;
-  }
-
-  @Override
-  @SuppressWarnings("unchecked")
-  public S unordered() {
-    this.delegate = this.delegate.unordered();
-    return (S) this;
-  }
-
-  @Override
-  @SuppressWarnings("unchecked")
-  public S onClose(Runnable closeHandler) {
-    this.delegate = this.delegate.onClose(closeHandler);
-    return (S) this;
-  }
-
-  @Override
-  public void close() {
-    this.delegate.close();
-  }
-
-  protected void execute(Runnable terminalOperation) {
-    if (isParallel()) {
-      ForkJoinTask<?> task = adapt(terminalOperation);
-      this.workerPool.invoke(task);
-    } else {
-      terminalOperation.run();
-    }
-  }
-
-  protected <R> R execute(Callable<R> terminalOperation) {
-    if (isParallel()) {
-      ForkJoinTask<R> task = adapt(terminalOperation);
-      return this.workerPool.invoke(task);
+    AbstractParallelStreamSupport(S delegate, ForkJoinPool workerPool) {
+        requireNonNull(delegate, "Stream must not be null");
+        requireNonNull(workerPool, "Worker pool must not be null");
+        this.delegate = delegate;
+        this.workerPool = workerPool;
     }
 
-    try {
-      return terminalOperation.call();
-    } catch (RuntimeException | Error e) {
-      throw e;
-    } catch (Exception e) {
-      throw new RuntimeException(e);
+    @Override
+    public boolean isParallel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
     }
-  }
+
+    @Override
+    public Iterator<T> iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public Spliterator<T> spliterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public S sequential() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public S parallel() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public S unordered() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    @SuppressWarnings("unchecked")
+    public S onClose(Runnable closeHandler) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    @Override
+    public void close() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected void execute(Runnable terminalOperation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
+
+    protected <R> R execute(Callable<R> terminalOperation) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }

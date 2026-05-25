@@ -49,7 +49,6 @@ import static java.util.Arrays.stream;
 import static java.util.Objects.requireNonNull;
 import static java.util.stream.StreamSupport.intStream;
 
-
 /**
  * <p>
  * An implementation of {@link IntStream} which uses a custom {@link ForkJoinPool} for parallel aggregate operations.
@@ -98,363 +97,338 @@ import static java.util.stream.StreamSupport.intStream;
  */
 public class ParallelIntStreamSupport extends AbstractParallelStreamSupport<Integer, IntStream> implements IntStream {
 
-  /**
-   * Constructor for internal use within this package only.
-   *
-   * @param delegate Stream to delegate each operation.
-   * @param workerPool Worker pool for executing terminal operations in parallel. Must not be {@code null}.
-   */
-  ParallelIntStreamSupport(IntStream delegate, ForkJoinPool workerPool) {
-    super(delegate, workerPool);
-  }
+    /**
+     * Constructor for internal use within this package only.
+     *
+     * @param delegate Stream to delegate each operation.
+     * @param workerPool Worker pool for executing terminal operations in parallel. Must not be {@code null}.
+     */
+    ParallelIntStreamSupport(IntStream delegate, ForkJoinPool workerPool) {
+        super(delegate, workerPool);
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> {@code int} stream from the given Array. This operation is similar to calling
-   * {@code Arrays.stream(array).parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param array Array to create the parallel stream from. Must not be {@code null}.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see Arrays#stream(int[])
-   */
-  public static IntStream parallelStream(int[] array, ForkJoinPool workerPool) {
-    requireNonNull(array, "Array must not be null");
+    /**
+     * Creates a <strong>parallel</strong> {@code int} stream from the given Array. This operation is similar to calling
+     * {@code Arrays.stream(array).parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param array Array to create the parallel stream from. Must not be {@code null}.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see Arrays#stream(int[])
+     */
+    public static IntStream parallelStream(int[] array, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(stream(array).parallel(), workerPool);
-  }
+    /**
+     * Creates a <strong>parallel</strong> {@code int} stream from the given Spliterator. This operation is similar to
+     * calling {@code StreamSupport.intStream(spliterator, true)} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param spliterator A {@code Spliterator.OfInt} describing the stream elements. Must not be {@code null}.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see StreamSupport#intStream(Spliterator.OfInt, boolean)
+     */
+    public static IntStream parallelStream(Spliterator.OfInt spliterator, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> {@code int} stream from the given Spliterator. This operation is similar to
-   * calling {@code StreamSupport.intStream(spliterator, true)} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param spliterator A {@code Spliterator.OfInt} describing the stream elements. Must not be {@code null}.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see StreamSupport#intStream(Spliterator.OfInt, boolean)
-   */
-  public static IntStream parallelStream(Spliterator.OfInt spliterator, ForkJoinPool workerPool) {
-    requireNonNull(spliterator, "Spliterator must not be null");
+    /**
+     * Creates a <strong>parallel</strong> {@code int} stream from the given Spliterator supplier. This operation is
+     * similar to calling {@code StreamSupport.intStream(supplier, characteristics, true)} with the difference that a
+     * parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param supplier A {@code Supplier} of a {@code Spliterator.OfInt}. Must not be {@code null}.
+     * @param characteristics Spliterator characteristics of the supplied {@code Spliterator}. The characteristics must
+     * be equal to {@code supplier.get().characteristics()}, otherwise undefined behavior may occur when terminal
+     * operation commences.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see StreamSupport#intStream(Supplier, int, boolean)
+     */
+    public static IntStream parallelStream(Supplier<? extends Spliterator.OfInt> supplier, int characteristics, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(intStream(spliterator, true), workerPool);
-  }
+    /**
+     * Creates a <strong>parallel</strong> {@code int} stream from the given {@link Builder}. This operation is similar
+     * to calling {@code builder.build().parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param builder The builder to create the stream from. Must not be {@code null}.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see IntStream#builder()
+     */
+    public static IntStream parallelStream(Builder builder, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> {@code int} stream from the given Spliterator supplier. This operation is
-   * similar to calling {@code StreamSupport.intStream(supplier, characteristics, true)} with the difference that a
-   * parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param supplier A {@code Supplier} of a {@code Spliterator.OfInt}. Must not be {@code null}.
-   * @param characteristics Spliterator characteristics of the supplied {@code Spliterator}. The characteristics must
-   * be equal to {@code supplier.get().characteristics()}, otherwise undefined behavior may occur when terminal
-   * operation commences.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see StreamSupport#intStream(Supplier, int, boolean)
-   */
-  public static IntStream parallelStream(Supplier<? extends Spliterator.OfInt> supplier, int characteristics, ForkJoinPool workerPool) {
-    requireNonNull(supplier, "Supplier must not be null");
+    /**
+     * Creates a <strong>parallel</strong> infinite ordered {@code int} stream produced by iterative application of a
+     * function {@code f} to an initial element {@code seed}. This operation is similar to calling
+     * {@code IntStream.iterate(seed, operator).parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param seed The initial element.
+     * @param operator A function to be applied to to the previous element to produce a new element. Must not be {@code null}.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see IntStream#iterate(int, IntUnaryOperator)
+     */
+    public static IntStream iterate(int seed, IntUnaryOperator operator, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(intStream(supplier, characteristics, true), workerPool);
-  }
+    /**
+     * Creates a <strong>parallel</strong> infinite sequential unordered {@code int} stream where each element is
+     * generated by the provided {@code IntSupplier}. This operation is similar to calling
+     * {@code IntStream.generate(supplier).parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param supplier The {@code IntSupplier} of generated elements. Must not be {@code null}.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see IntStream#generate(IntSupplier)
+     */
+    public static IntStream generate(IntSupplier supplier, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> {@code int} stream from the given {@link Builder}. This operation is similar
-   * to calling {@code builder.build().parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param builder The builder to create the stream from. Must not be {@code null}.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see IntStream#builder()
-   */
-  public static IntStream parallelStream(Builder builder, ForkJoinPool workerPool) {
-    requireNonNull(builder, "Builder must not be null");
+    /**
+     * Creates a <strong>parallel</strong> ordered {@code int} stream from {@code startInclusive} (inclusive) to
+     * {@code endExclusive} (exclusive) by an incremental step of {@code 1}. This operation is similar to calling
+     * {@code IntStream.range(startInclusive, endExclusive).parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param startInclusive the (inclusive) initial value
+     * @param endExclusive the exclusive upper bound
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool} for the
+     * range of {@code int} elements.
+     * @see IntStream#range(int, int)
+     */
+    public static IntStream range(int startInclusive, int endExclusive, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(builder.build().parallel(), workerPool);
-  }
+    /**
+     * Creates a <strong>parallel</strong> ordered {@code int} stream from {@code startInclusive} (inclusive) to
+     * {@code endInclusive} (inclusive) by an incremental step of {@code 1}. This operation is similar to calling
+     * {@code IntStream.rangeClosed(startInclusive, endInclusive).parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param startInclusive the (inclusive) initial value
+     * @param endInclusive the inclusive upper bound
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool} for the
+     * range of {@code int} elements.
+     * @see IntStream#rangeClosed(int, int)
+     */
+    public static IntStream rangeClosed(int startInclusive, int endInclusive, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> infinite ordered {@code int} stream produced by iterative application of a
-   * function {@code f} to an initial element {@code seed}. This operation is similar to calling
-   * {@code IntStream.iterate(seed, operator).parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param seed The initial element.
-   * @param operator A function to be applied to to the previous element to produce a new element. Must not be {@code null}.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see IntStream#iterate(int, IntUnaryOperator)
-   */
-  public static IntStream iterate(int seed, IntUnaryOperator operator, ForkJoinPool workerPool) {
-    requireNonNull(operator, "Operator must not be null");
+    /**
+     * Creates a lazily concatenated <strong>parallel</strong> {@code int} stream whose elements are all the elements of
+     * the first stream followed by all the elements of the second stream. This operation is similar to calling
+     * {@code IntStream.concat(a, b).parallel()} with the difference that a parallel
+     * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
+     * operation</a> will be executed in the given {@link ForkJoinPool}.
+     *
+     * @param a The first stream. Must not be {@code null}.
+     * @param b The second stream. Must not be {@code null}.
+     * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
+     * @return A parallel stream that executes a terminal operation in the given {@link ForkJoinPool}.
+     * @see IntStream#concat(IntStream, IntStream)
+     */
+    public static IntStream concat(IntStream a, IntStream b, ForkJoinPool workerPool) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(IntStream.iterate(seed, operator).parallel(), workerPool);
-  }
+    @Override
+    public IntStream filter(IntPredicate predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> infinite sequential unordered {@code int} stream where each element is
-   * generated by the provided {@code IntSupplier}. This operation is similar to calling
-   * {@code IntStream.generate(supplier).parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param supplier The {@code IntSupplier} of generated elements. Must not be {@code null}.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see IntStream#generate(IntSupplier)
-   */
-  public static IntStream generate(IntSupplier supplier, ForkJoinPool workerPool) {
-    requireNonNull(supplier, "Supplier must not be null");
+    @Override
+    public IntStream map(IntUnaryOperator mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(IntStream.generate(supplier).parallel(), workerPool);
-  }
+    @Override
+    public <U> Stream<U> mapToObj(IntFunction<? extends U> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> ordered {@code int} stream from {@code startInclusive} (inclusive) to
-   * {@code endExclusive} (exclusive) by an incremental step of {@code 1}. This operation is similar to calling
-   * {@code IntStream.range(startInclusive, endExclusive).parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param startInclusive the (inclusive) initial value
-   * @param endExclusive the exclusive upper bound
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool} for the
-   * range of {@code int} elements.
-   * @see IntStream#range(int, int)
-   */
-  public static IntStream range(int startInclusive, int endExclusive, ForkJoinPool workerPool) {
-    return new ParallelIntStreamSupport(IntStream.range(startInclusive, endExclusive).parallel(), workerPool);
-  }
+    @Override
+    public LongStream mapToLong(IntToLongFunction mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a <strong>parallel</strong> ordered {@code int} stream from {@code startInclusive} (inclusive) to
-   * {@code endInclusive} (inclusive) by an incremental step of {@code 1}. This operation is similar to calling
-   * {@code IntStream.rangeClosed(startInclusive, endInclusive).parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param startInclusive the (inclusive) initial value
-   * @param endInclusive the inclusive upper bound
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel {@code int} stream that executes a terminal operation in the given {@link ForkJoinPool} for the
-   * range of {@code int} elements.
-   * @see IntStream#rangeClosed(int, int)
-   */
-  public static IntStream rangeClosed(int startInclusive, int endInclusive, ForkJoinPool workerPool) {
-    return new ParallelIntStreamSupport(IntStream.rangeClosed(startInclusive, endInclusive).parallel(), workerPool);
-  }
+    @Override
+    public DoubleStream mapToDouble(IntToDoubleFunction mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  /**
-   * Creates a lazily concatenated <strong>parallel</strong> {@code int} stream whose elements are all the elements of
-   * the first stream followed by all the elements of the second stream. This operation is similar to calling
-   * {@code IntStream.concat(a, b).parallel()} with the difference that a parallel
-   * <a href="https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html#StreamOps">terminal
-   * operation</a> will be executed in the given {@link ForkJoinPool}.
-   *
-   * @param a The first stream. Must not be {@code null}.
-   * @param b The second stream. Must not be {@code null}.
-   * @param workerPool Thread pool for parallel execution of a terminal operation. Must not be {@code null}.
-   * @return A parallel stream that executes a terminal operation in the given {@link ForkJoinPool}.
-   * @see IntStream#concat(IntStream, IntStream)
-   */
-  public static IntStream concat(IntStream a, IntStream b, ForkJoinPool workerPool) {
-    requireNonNull(a, "Stream a must not be null");
-    requireNonNull(b, "Stream b must not be null");
+    @Override
+    public IntStream flatMap(IntFunction<? extends IntStream> mapper) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-    return new ParallelIntStreamSupport(IntStream.concat(a, b).parallel(), workerPool);
-  }
+    @Override
+    public IntStream distinct() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream filter(IntPredicate predicate) {
-    this.delegate = this.delegate.filter(predicate);
-    return this;
-  }
+    @Override
+    public IntStream sorted() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream map(IntUnaryOperator mapper) {
-    this.delegate = this.delegate.map(mapper);
-    return this;
-  }
+    @Override
+    public IntStream peek(IntConsumer action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public <U> Stream<U> mapToObj(IntFunction<? extends U> mapper) {
-    return new ParallelStreamSupport<U>(this.delegate.mapToObj(mapper), this.workerPool);
-  }
+    @Override
+    public IntStream limit(long maxSize) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public LongStream mapToLong(IntToLongFunction mapper) {
-    return new ParallelLongStreamSupport(this.delegate.mapToLong(mapper), this.workerPool);
-  }
+    @Override
+    public IntStream skip(long n) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public DoubleStream mapToDouble(IntToDoubleFunction mapper) {
-    return new ParallelDoubleStreamSupport(this.delegate.mapToDouble(mapper), this.workerPool);
-  }
+    @Override
+    public IntStream takeWhile(IntPredicate predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream flatMap(IntFunction<? extends IntStream> mapper) {
-    this.delegate = this.delegate.flatMap(mapper);
-    return this;
-  }
+    @Override
+    public IntStream dropWhile(IntPredicate predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream distinct() {
-    this.delegate = this.delegate.distinct();
-    return this;
-  }
+    @Override
+    public void forEach(IntConsumer action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream sorted() {
-    this.delegate = this.delegate.sorted();
-    return this;
-  }
+    @Override
+    public void forEachOrdered(IntConsumer action) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream peek(IntConsumer action) {
-    this.delegate = this.delegate.peek(action);
-    return this;
-  }
+    @Override
+    public int[] toArray() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream limit(long maxSize) {
-    this.delegate = this.delegate.limit(maxSize);
-    return this;
-  }
+    @Override
+    public int reduce(int identity, IntBinaryOperator op) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream skip(long n) {
-    this.delegate = this.delegate.skip(n);
-    return this;
-  }
+    @Override
+    public OptionalInt reduce(IntBinaryOperator op) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream takeWhile(IntPredicate predicate) {
-    this.delegate = this.delegate.takeWhile(predicate);
-    return this;
-  }
+    @Override
+    public <R> R collect(Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntStream dropWhile(IntPredicate predicate) {
-    this.delegate = this.delegate.dropWhile(predicate);
-    return this;
-  }
+    @Override
+    public int sum() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void forEach(IntConsumer action) {
-    execute(() -> this.delegate.forEach(action));
-  }
+    @Override
+    public OptionalInt min() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public void forEachOrdered(IntConsumer action) {
-    execute(() -> this.delegate.forEachOrdered(action));
-  }
+    @Override
+    public OptionalInt max() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int[] toArray() {
-    return execute(() -> this.delegate.toArray());
-  }
+    @Override
+    public long count() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int reduce(int identity, IntBinaryOperator op) {
-    return execute(() -> this.delegate.reduce(identity, op));
-  }
+    @Override
+    public OptionalDouble average() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public OptionalInt reduce(IntBinaryOperator op) {
-    return execute(() -> this.delegate.reduce(op));
-  }
+    @Override
+    public IntSummaryStatistics summaryStatistics() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public <R> R collect(Supplier<R> supplier, ObjIntConsumer<R> accumulator, BiConsumer<R, R> combiner) {
-    return execute(() -> this.delegate.collect(supplier, accumulator, combiner));
-  }
+    @Override
+    public boolean anyMatch(IntPredicate predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public int sum() {
-    return execute(() -> this.delegate.sum());
-  }
+    @Override
+    public boolean allMatch(IntPredicate predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public OptionalInt min() {
-    return execute(() -> this.delegate.min());
-  }
+    @Override
+    public boolean noneMatch(IntPredicate predicate) {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public OptionalInt max() {
-    return execute(() -> this.delegate.max());
-  }
+    @Override
+    public OptionalInt findFirst() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public long count() {
-    return execute(() -> this.delegate.count());
-  }
+    @Override
+    public OptionalInt findAny() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public OptionalDouble average() {
-    return execute(() -> this.delegate.average());
-  }
+    @Override
+    public LongStream asLongStream() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public IntSummaryStatistics summaryStatistics() {
-    return execute(() -> this.delegate.summaryStatistics());
-  }
+    @Override
+    public DoubleStream asDoubleStream() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean anyMatch(IntPredicate predicate) {
-    return execute(() -> this.delegate.anyMatch(predicate));
-  }
+    @Override
+    public Stream<Integer> boxed() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean allMatch(IntPredicate predicate) {
-    return execute(() -> this.delegate.allMatch(predicate));
-  }
+    @Override
+    public OfInt iterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 
-  @Override
-  public boolean noneMatch(IntPredicate predicate) {
-    return execute(() -> this.delegate.noneMatch(predicate));
-  }
-
-  @Override
-  public OptionalInt findFirst() {
-    return execute(() -> this.delegate.findFirst());
-  }
-
-  @Override
-  public OptionalInt findAny() {
-    return execute(() -> this.delegate.findAny());
-  }
-
-  @Override
-  public LongStream asLongStream() {
-    return new ParallelLongStreamSupport(this.delegate.asLongStream(), this.workerPool);
-  }
-
-  @Override
-  public DoubleStream asDoubleStream() {
-    return new ParallelDoubleStreamSupport(this.delegate.asDoubleStream(), this.workerPool);
-  }
-
-  @Override
-  public Stream<Integer> boxed() {
-    return new ParallelStreamSupport<>(this.delegate.boxed(), this.workerPool);
-  }
-
-  @Override
-  public OfInt iterator() {
-    return this.delegate.iterator();
-  }
-
-  @Override
-  public java.util.Spliterator.OfInt spliterator() {
-    return this.delegate.spliterator();
-  }
+    @Override
+    public java.util.Spliterator.OfInt spliterator() {
+        throw new UnsupportedOperationException("STUB: not implemented");
+    }
 }
